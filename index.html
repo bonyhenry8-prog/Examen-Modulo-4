@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Examen Módulo I - Bonilla</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    /* Estilos personalizados para el Semáforo (Excelente UI/UX) */
+    .luces-contenedor {
+      background-color: #222;
+      width: 120px;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+    .circulo-luz {
+      width: 70px;
+      height: 70px;
+      transition: all 0.3s ease-in-out;
+      opacity: 0.2; /* Apagado por defecto */
+    }
+    /* Estados activos con brillo */
+    .luz-roja.activa {
+      background-color: #ff3333 !important;
+      opacity: 1;
+      box-shadow: 0 0 20px #ff3333;
+    }
+    .luz-amarilla.activa {
+      background-color: #ffcc00 !important;
+      opacity: 1;
+      box-shadow: 0 0 20px #ffcc00;
+    }
+    .luz-verde.activa {
+      background-color: #33cc33 !important;
+      opacity: 1;
+      box-shadow: 0 0 20px #33cc33;
+    }
+  </style>
+</head>
+<body class="bg-light d-flex flex-column min-vh-100">
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#"><i class="bi bi-code-slash me-2"></i>Examen Módulo I</a>
+      <div class="ms-auto">
+        <ul class="nav nav-pills" id="tabMenu" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active me-2" id="teoria-tab" data-bs-toggle="tab" data-bs-target="#teoria-pane" type="button" role="tab"><i class="bi bi-book me-1"></i> Parte 1: Teoría</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="practica-tab" data-bs-toggle="tab" data-bs-target="#practica-pane" type="button" role="tab"><i class="bi bi-cpu me-1"></i> Parte 2: Práctica</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-5 flex-grow-1">
+    <div class="tab-content" id="contenidoExamen">
+      
+      <div class="tab-pane fade show active" id="teoria-pane" role="tabpanel" aria-labelledby="teoria-tab" tabindex="0">
+        <div class="row justify-content-center">
+          <div class="col-md-10 col-lg-8">
+            <div class="card shadow-sm mb-4 border-0">
+              <div class="card-body p-4 bg-white rounded-3">
+                <h2 class="card-title text-primary fw-bold mb-4 border-bottom pb-2">Teoría de React</h2>
+                
+                <div class="accordion" id="accordionTeoria">
+                  
+                  <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button fw-bold text-secondary bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                        1. ¿Qué hace el hook useState? Dé un ejemplo.
+                      </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionTeoria">
+                      <div class="accordion-body bg-white">
+                        <p>Es un hook que permite añadir estado local a los componentes funcionales de React. Permite almacenar datos dinámicos que, al cambiar, provocan que el componente se vuelva a renderizar para actualizar la UI.</p>
+                        <pre class="bg-dark text-light p-3 rounded"><code>const [state, setState] = useState(initialValue);</code></pre>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed fw-bold text-secondary bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                        2. ¿Qué es un fragmento (&lt;&gt; &lt;/&gt;) y para qué sirve?
+                      </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionTeoria">
+                      <div class="accordion-body bg-white">
+                        Es una sintaxis para envolver múltiples elementos hijos sin necesidad de crear un nodo contenedor adicional (como un div) en el DOM real. Sirve para optimizar el HTML resultante y evitar romper diseños CSS de flexbox o grid.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed fw-bold text-secondary bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                        3. ¿Qué diferencia hay entre useContext y useState?
+                      </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionTeoria">
+                      <div class="accordion-body bg-white">
+                        <strong>useState</strong> maneja estados locales de manera aislada dentro de un componente específico. En cambio, <strong>useContext</strong> permite crear un estado global accesible por cualquier componente de la aplicación, sin importar su nivel de profundidad en el árbol, evitando el prop drilling.
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item border-0 mb-3 shadow-sm rounded">
+                    <h2 class="accordion-header">
+                      <button class="accordion-button collapsed fw-bold text-secondary bg-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                        4. ¿Cuál es la estructura básica de un componente funcional?
+                      </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionTeoria">
+                      <div class="accordion-body bg-white">
+                        Consiste en una función (estándar o de flecha) que puede recibir un objeto de propiedades (props) como argumento y obligatoriamente retorna elementos escritos en JSX para estructurar la UI.
+                      </div>
+                    </div>
+                  </div>
+
+                </div> </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="practica-pane" role="tabpanel" aria-labelledby="practica-tab" tabindex="0">
+        <div class="row justify-content-center">
+          <div class="col-md-8 col-lg-6">
+            <div class="card shadow border-0 rounded-3">
+              <div class="card-body p-5 text-center bg-white">
+                <h2 class="card-title fw-bold mb-4 text-dark">Caso Práctico: Simulador de Semáforo</h2>
+                <p class="text-muted mb-4">Haz clic en los botones de control para cambiar la luz activa.</p>
+                
+                <div class="d-flex justify-content-center mb-5">
+                  <div class="luces-contenedor d-flex flex-column align-items-center gap-3">
+                    <div id="luzRoja" class="circulo-luz luz-roja bg-secondary rounded-circle"></div>
+                    <div id="luzAmarilla" class="circulo-luz luz-amarilla bg-secondary rounded-circle"></div>
+                    <div id="luzVerde" class="circulo-luz luz-verde bg-secondary rounded-circle"></div>
+                  </div>
+                </div>
+
+                <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                  <button type="button" onclick="cambiarSemaforo('rojo')" class="btn btn-danger btn-lg px-4 shadow-sm fw-bold">
+                    <i class="bi bi-stop-circle me-2"></i>Luz Roja
+                  </button>
+                  <button type="button" onclick="cambiarSemaforo('amarillo')" class="btn btn-warning btn-lg px-4 shadow-sm fw-bold text-dark">
+                    <i class="bi bi-exclamation-circle me-2"></i>Luz Amarilla
+                  </button>
+                  <button type="button" onclick="cambiarSemaforo('verde')" class="btn btn-success btn-lg px-4 shadow-sm fw-bold">
+                    <i class="bi bi-play-circle me-2"></i>Luz Verde
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="text-center py-4 bg-white border-top text-muted mt-auto">
+    <div class="container">
+      <small>&copy; 2026 - Programación de Aplicaciones Web y Móviles</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    function cambiarSemaforo(colorActivo) {
+      const roja = document.getElementById('luzRoja');
+      const amarilla = document.getElementById('luzAmarilla');
+      const verde = document.getElementById('luzVerde');
+
+      // Apagar todas las luces quitando la clase 'activa'
+      roja.classList.remove('activa');
+      amarilla.classList.remove('activa');
+      verde.classList.remove('activa');
+
+      // Encender únicamente la luz correspondiente
+      if (colorActivo === 'rojo') {
+        roja.classList.add('activa');
+      } else if (colorActivo === 'amarillo') {
+        amarilla.classList.add('activa');
+      } else if (colorActivo === 'verde') {
+        verde.classList.add('activa');
+      }
+    }
+  </script>
+</body>
+</html>
